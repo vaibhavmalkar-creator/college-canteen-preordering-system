@@ -30,9 +30,15 @@ function readStore() {
 
 function writeStore(data) {
   ensureStore();
+  const serialized = JSON.stringify(data, null, 2);
   const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2));
-  fs.renameSync(tmpFile, DB_FILE);
+  fs.writeFileSync(tmpFile, serialized);
+  try {
+    fs.renameSync(tmpFile, DB_FILE);
+  } catch {
+    fs.writeFileSync(DB_FILE, serialized);
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
 }
 
 function newId() {
@@ -108,6 +114,8 @@ function normalizeDoc(raw, schemaSpec, isNew = true) {
       if (Number.isNaN(val)) throw new Error(`${field} must be a valid number`);
     } else if (rules.type === Boolean && val !== undefined) {
       val = Boolean(val);
+    } else if (rules.type === Array && val !== undefined) {
+      val = Array.isArray(val) ? val : [];
     }
     if (rules.required && (val === undefined || val === null || val === "")) {
       throw new Error(`${field} is required`);
