@@ -142,12 +142,17 @@ export async function connectDB() {
   const user = process.env.MYSQL_USER || "root";
   const password = process.env.MYSQL_PASSWORD || "";
   const database = process.env.MYSQL_DATABASE || "college_canteen";
+  const ssl = process.env.MYSQL_SSL === "true" ? { minVersion: "TLSv1.2", rejectUnauthorized: true } : undefined;
 
-  const adminConn = await mysql.createConnection({ host, port, user, password, connectTimeout: 5000 });
-  await adminConn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
-  await adminConn.end();
+  try {
+    const adminConn = await mysql.createConnection({ host, port, user, password, ssl, connectTimeout: 10000 });
+    await adminConn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
+    await adminConn.end();
+  } catch (err) {
+    if (!/access denied|permission|privilege/i.test(err.message)) throw err;
+  }
 
-  pool = mysql.createPool({ host, port, user, password, database, waitForConnections: true, connectionLimit: 10, connectTimeout: 5000 });
+  pool = mysql.createPool({ host, port, user, password, database, ssl, waitForConnections: true, connectionLimit: 10, connectTimeout: 10000 });
   await ensureMysqlTables(pool);
   console.log(`Connected to MySQL database "${database}" on ${host}:${port}`);
 }
