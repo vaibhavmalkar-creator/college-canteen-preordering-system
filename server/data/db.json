@@ -8,6 +8,15 @@
       "_id": "a628f6ff0cb7dde3027a8c29",
       "createdAt": "2026-12-03T16:20:12.630Z",
       "updatedAt": "2026-12-03T16:20:12.630Z"
+    },
+    {
+      "name": "Vaibhav Malkar",
+      "email": "vaibhavzcoer31@gmail.com",
+      "password": "$2a$10$3VgPqzueWgFLbWaeYltaau6wkHAxM6gWsrlWP5rq44cAcfernJs8O",
+      "role": "STUDENT",
+      "_id": "5d3122473c70a7d1e0becc6d",
+      "createdAt": "2026-12-04T10:31:43.985Z",
+      "updatedAt": "2026-12-04T10:31:43.985Z"
     }
   ],
   "foods": [

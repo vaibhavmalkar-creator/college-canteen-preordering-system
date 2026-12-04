@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
-import { connectDB, disconnectDB } from "./src/db/connect.js";
+import { connectDB, disconnectDB } from "./src/db/database.js";
 import User from "./src/models/User.js";
 import Food from "./src/models/Food.js";
 

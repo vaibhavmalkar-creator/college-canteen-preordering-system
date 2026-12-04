@@ -1,88 +1,78 @@
-# College Canteen Pre-Ordering System
+# CampusBite — College Canteen Pre-Ordering System
 
-A full-stack PBL prototype with a React student/admin interface, Express REST API, MongoDB, JWT authentication, menu management, cart, order placement, queue estimate, order tracking and sales summary.
+A full-stack college canteen pre-ordering web application built with **React**, **Express**, and **MongoDB** (with automatic offline local JSON storage fallback in `server/data/db.json`).
 
 ## Requirements
 - Node.js 18+
-- MongoDB running locally, or a MongoDB Atlas connection string
+- MongoDB running locally (optional — automatically falls back to local JSON storage if MongoDB is offline)
 
-## Setup
-1. Extract the ZIP.
-2. Open a terminal in the project folder.
-3. Install root and application dependencies:
+## Setup & Run
+1. Install dependencies:
    ```bash
    npm install
    npm run install:all
    ```
-4. Copy `server/.env.example` to `server/.env` and update values if required.
-5. Start MongoDB.
-6. Create the demo admin and sample menu:
+2. Copy `server/.env.example` to `server/.env`.
+3. Seed the admin account and 26 menu items:
    ```bash
    npm run seed
    ```
-7. Start the app:
+4. Start both frontend and backend servers:
    ```bash
    npm run dev
    ```
-8. Open http://localhost:5173
+5. Open http://localhost:5173
 
-## Demo admin
-- Email: `admin@canteen.com`
-- Password: `Admin@123`
-
-Students can register from the website.
-
-## Main features
+## Key Features
 ### Student
-- Register and log in
-- Browse/search/filter menu items
-- Add items to cart and change quantities
-- Place orders and receive an order number
-- Track status and estimated queue position
-- View order history
-- Cancel pending orders
+- Register and log in (with Student / Admin login switcher)
+- Browse, search, filter, sort, and favorite 26 dishes across Snacks, Meals, Drinks, Desserts, and Combos
+- Customize orders, add to cart, choose pickup time slots, and apply promo coupons (`CAMPUS10`, `BREAK20`, `COMBO15`)
+- Track live order status (`PENDING` → `ACCEPTED` → `PREPARING` → `READY` → `COMPLETED`) and queue wait time
+- Cancel pending orders, print token receipts, reorder past meals, and submit 5-star ratings
 
 ### Admin
-- Dashboard summary and daily sales
-- Add, edit, delete and enable/disable menu items
-- View incoming orders
-- Accept/reject pending orders
-- Move accepted orders through Preparing, Ready and Completed
-- View order details
+- Dashboard summary: today's orders, active queue, daily sales, average customer rating, and top-selling items
+- Filter/search incoming orders and advance order status (`Accept`, `Reject`, `Start preparing`, `Mark ready`, `Complete`)
+- Add, edit, delete, and toggle availability of menu items
 
-## Project structure
+## Project Structure
 ```text
 college-canteen-preordering-system/
 ├── client/
 │   ├── index.html
 │   ├── package.json
 │   ├── vite.config.js
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── images/                # Local dish photos and fallback SVG
 │   └── src/
-│       ├── main.jsx
-│       ├── App.jsx
-│       ├── api.js
-│       └── style.css
-├── server/
-│   ├── package.json
-│   ├── .env.example
-│   ├── seed.js
-│   └── src/
-│       ├── server.js
-│       ├── middleware/auth.js
-│       ├── models/User.js
-│       ├── models/Food.js
-│       ├── models/Order.js
-│       └── routes/
-│           ├── auth.js
-│           ├── foods.js
-│           └── orders.js
-└── README.md
+│       ├── main.jsx               # React entry point
+│       ├── App.jsx                # Router and shared cart/user state
+│       ├── api.js                 # Axios API client with JWT interceptor
+│       ├── style.css              # Responsive stylesheet
+│       ├── data/menuData.js       # Constants, pickup slots, fallback menu
+│       ├── components/Navbar.jsx  # Brand logo, header, mobile nav
+│       └── pages/
+│           ├── MenuPage.jsx       # Hero showcase, menu filters, dish modal
+│           ├── AuthPage.jsx       # Student / Admin login and registration
+│           ├── CartPage.jsx       # Cart, promo coupons, checkout
+│           ├── OrdersPage.jsx     # Live tracking, ratings, receipts
+│           └── AdminPage.jsx      # Kitchen orders and menu CRUD
+└── server/
+    ├── package.json
+    ├── .env.example
+    ├── seed.js                    # Database seeder (admin + 26 dishes)
+    └── src/
+        ├── server.js              # Express server entry point
+        ├── db/database.js         # MongoDB connection + JSON fallback
+        ├── middleware/auth.js     # JWT protect & adminOnly middleware
+        ├── models/
+        │   ├── User.js
+        │   ├── Food.js
+        │   └── Order.js
+        └── routes/
+            ├── auth.js            # /api/auth (register, login)
+            ├── foods.js           # /api/foods (menu CRUD)
+            └── orders.js          # /api/orders (checkout, coupons, tracking, stats)
 ```
-
-## Important notes
-- This is an educational prototype, not a production payment system.
-- Passwords are hashed using bcrypt.
-- JWT is used for protected API routes.
-- The backend recalculates order totals from database prices; it does not trust totals sent by the browser.
-- The queue estimate is a simple demo estimate based on the number of active orders ahead.
-- For a real deployment, add HTTPS, stronger validation/rate limiting, secure cookie-based sessions, backups, audit logs and proper role administration.

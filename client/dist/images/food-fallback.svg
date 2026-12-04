@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
-  <rect width="600" height="400" fill="#eef3e2"/>
-  <circle cx="300" cy="200" r="115" fill="#ffffff" stroke="#d5e2ba" stroke-width="6"/>
-  <circle cx="300" cy="200" r="82" fill="#f7faef" stroke="#c3d896" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M245 190c0-25 24-45 55-45s55 20 55 45H245z" fill="#a8c83e"/>
-  <rect x="235" y="196" width="130" height="16" rx="8" fill="#6f8d24"/>
-  <path d="M248 218h104l-12 24h-80l-12-24z" fill="#d7f06b"/>
-  <text x="300" y="346" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#627d28">CampusBite Kitchen</text>
-</svg>

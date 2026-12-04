@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": { "dev": "nodemon src/server.js", "start": "node src/server.js", "seed": "node seed.js" },
+  "nodemonConfig": { "ignore": ["data/*"] },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
