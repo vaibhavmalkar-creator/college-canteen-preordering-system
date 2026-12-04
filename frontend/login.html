@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Login | CampusBite</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-shell">
+        <header class="topbar">
+          <a href="./index.html" class="brand">
+            <img src="./favicon.svg" alt="CampusBite logo" width="40" height="40" class="brand-svg" />
+            <span class="brand-wordmark">
+              <span class="brand-name">Campus<span class="brand-accent">Bite</span></span>
+              <small>CAMPUS CANTEEN &middot; PRE-ORDER</small>
+            </span>
+          </a>
+
+          <nav class="main-nav">
+            <a href="./index.html">Menu</a>
+          </nav>
+
+          <div class="top-actions">
+            <a href="./cart.html" class="cart-button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Cart</span>
+              <b id="nav-cart-count" style="display:none">0</b>
+            </a>
+            <a class="button button-dark button-small desktop-login" href="./login.html">
+              Log in
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="icon-button mobile-menu-toggle" id="drawer-toggle" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="mobile-drawer" id="mobile-drawer" style="display:none">
+          <a href="./index.html">Explore Menu</a>
+          <a href="./cart.html">Cart</a>
+          <div class="mobile-drawer-auth">
+            <a class="button button-dark full-button" href="./login.html">Log in</a>
+            <a class="button button-light full-button" href="./register.html">Create account</a>
+          </div>
+        </div>
+
+        <main class="main-content">
+          <div class="auth-layout">
+            <div class="auth-art">
+              <div class="eyebrow">WELCOME TO CAMPUSBITE</div>
+              <h2>Good food<br /><em>on your time.</em></h2>
+              <p>Your campus canteen, made simpler. Order ahead for your break or manage kitchen orders from one portal.</p>
+              <img src="./images/vada-pav-chai-combo.jpg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="CampusBite snacks" />
+            </div>
+
+            <form class="auth-card" id="login-form">
+              <div class="role-switch" role="tablist" aria-label="Choose login type">
+                <button type="button" class="role-tab active" id="tab-student">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  Student Login
+                </button>
+                <button type="button" class="role-tab" id="tab-admin">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Admin Login
+                </button>
+              </div>
+
+              <div class="eyebrow" id="auth-eyebrow">STUDENT ACCESS</div>
+              <h2 id="auth-title">Student Login</h2>
+              <p id="auth-subtitle">Log in to order your campus favourites.</p>
+
+              <label>
+                Email address
+                <input id="login-email" type="email" required placeholder="student@example.com" />
+              </label>
+
+              <label>
+                Password
+                <input id="login-password" type="password" minlength="6" required placeholder="At least 6 characters" />
+              </label>
+
+              <div class="form-error" id="auth-error" style="display:none"></div>
+
+              <button type="submit" class="button button-dark full-button" id="auth-submit-btn">
+                <span id="auth-btn-text">Log in as Student</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+
+              <div class="auth-switch" id="auth-register-link">
+                New to CampusBite? <a href="./register.html">Create an account</a>
+              </div>
+            </form>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <span>&copy; 2026 CampusBite</span>
+          <span>Use code <b>CAMPUS10</b> or <b>BREAK20</b> at checkout <span class="heart">&hearts;</span></span>
+          <span>Fresh food. Less waiting.</span>
+        </footer>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+          <a href="./index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Menu</span></a>
+          <a href="./cart.html"><span class="bottom-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b id="mobile-cart-badge" style="display:none">0</b></span><span>Cart</span></a>
+          <a href="./login.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>Orders</span></a>
+          <a href="./login.html" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Log in</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = window.location.port === "5000" ? "/api" : "http://localhost:5000/api";
+      const existing = (() => { try { return JSON.parse(localStorage.getItem("canteen_user") || "null"); } catch { return null; } })();
+      if (existing) window.location.replace(existing.role === "ADMIN" ? "./admin.html" : "./index.html");
+
+      const cartCount = (() => { try { return JSON.parse(localStorage.getItem("canteen_cart") || "[]").reduce((s, x) => s + x.quantity, 0); } catch { return 0; } })();
+      if (cartCount > 0) {
+        const b1 = document.getElementById("nav-cart-count"); b1.textContent = cartCount; b1.style.display = "grid";
+        const b2 = document.getElementById("mobile-cart-badge"); b2.textContent = cartCount; b2.style.display = "grid";
+      }
+
+      document.getElementById("drawer-toggle").addEventListener("click", () => {
+        const d = document.getElementById("mobile-drawer");
+        d.style.display = d.style.display === "none" ? "flex" : "none";
+      });
+
+      let loginRole = "STUDENT";
+      function setRole(role) {
+        loginRole = role;
+        document.getElementById("tab-student").classList.toggle("active", role === "STUDENT");
+        document.getElementById("tab-admin").classList.toggle("active", role === "ADMIN");
+        document.getElementById("auth-error").style.display = "none";
+        if (role === "ADMIN") {
+          document.getElementById("auth-eyebrow").textContent = "CANTEEN STAFF ACCESS";
+          document.getElementById("auth-title").textContent = "Admin Login";
+          document.getElementById("auth-subtitle").textContent = "Sign in to manage incoming orders and the canteen menu.";
+          document.getElementById("login-email").placeholder = "admin@example.com";
+          document.getElementById("auth-btn-text").textContent = "Log in as Admin";
+          document.getElementById("auth-register-link").style.display = "none";
+        } else {
+          document.getElementById("auth-eyebrow").textContent = "STUDENT ACCESS";
+          document.getElementById("auth-title").textContent = "Student Login";
+          document.getElementById("auth-subtitle").textContent = "Log in to order your campus favourites.";
+          document.getElementById("login-email").placeholder = "student@example.com";
+          document.getElementById("auth-btn-text").textContent = "Log in as Student";
+          document.getElementById("auth-register-link").style.display = "block";
+        }
+      }
+
+      document.getElementById("tab-student").addEventListener("click", () => setRole("STUDENT"));
+      document.getElementById("tab-admin").addEventListener("click", () => setRole("ADMIN"));
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const errEl = document.getElementById("auth-error");
+        const btn = document.getElementById("auth-submit-btn");
+        const btnText = document.getElementById("auth-btn-text");
+        errEl.style.display = "none";
+        btn.disabled = true;
+        btnText.textContent = "Please wait...";
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password, role: loginRole }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || "Incorrect email or password");
+          localStorage.setItem("canteen_token", data.token);
+          localStorage.setItem("canteen_user", JSON.stringify(data.user));
+          window.location.href = data.user.role === "ADMIN" ? "./admin.html" : "./index.html";
+        } catch (err) {
+          errEl.textContent = err.message || "Cannot connect to server. Check that the backend is running.";
+          errEl.style.display = "block";
+          btn.disabled = false;
+          btnText.textContent = `Log in as ${loginRole === "ADMIN" ? "Admin" : "Student"}`;
+        }
+      });
+    </script>
+  </body>
+</html>

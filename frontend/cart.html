@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Your Cart | CampusBite</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-shell">
+        <header class="topbar">
+          <a href="./index.html" class="brand">
+            <img src="./favicon.svg" alt="CampusBite logo" width="40" height="40" class="brand-svg" />
+            <span class="brand-wordmark">
+              <span class="brand-name">Campus<span class="brand-accent">Bite</span></span>
+              <small>CAMPUS CANTEEN &middot; PRE-ORDER</small>
+            </span>
+          </a>
+
+          <nav class="main-nav">
+            <a href="./index.html">Menu</a>
+            <a href="./orders.html" id="nav-orders-link">My orders</a>
+          </nav>
+
+          <div class="top-actions">
+            <a href="./cart.html" class="cart-button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Cart</span>
+              <b id="nav-cart-count" style="display:none">0</b>
+            </a>
+            <div class="user-chip" id="nav-user-chip">
+              <span class="avatar" id="nav-avatar">U</span>
+              <span class="user-name" id="nav-first-name">User</span>
+              <button type="button" class="icon-button" id="logout-btn" title="Log out">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+            <button type="button" class="icon-button mobile-menu-toggle" id="drawer-toggle" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="mobile-drawer" id="mobile-drawer" style="display:none">
+          <a href="./index.html">Explore Menu</a>
+          <a class="active" href="./cart.html">Cart</a>
+          <a href="./orders.html">My Orders</a>
+          <button type="button" class="button button-light full-button" id="drawer-logout">Log out</button>
+        </div>
+
+        <main class="main-content">
+          <div class="page-wrap">
+            <div class="page-title title-with-action">
+              <div>
+                <div class="eyebrow">ALMOST THERE</div>
+                <h1>Your cart<span>.</span></h1>
+                <p>Check your items, apply a campus promo code, and pick your break slot.</p>
+              </div>
+              <button type="button" class="button button-light" id="clear-cart-btn" style="display:none">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                Clear cart
+              </button>
+            </div>
+
+            <div class="empty-panel" id="cart-empty" style="display:none">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <h2>Your cart is taking a break</h2>
+              <p>Add something delicious from the menu.</p>
+              <a href="./index.html" class="button button-dark">Browse menu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+
+            <div class="cart-layout" id="cart-layout" style="display:none">
+              <div class="cart-items" id="cart-items-list"></div>
+
+              <aside class="summary-card">
+                <h3>Order summary</h3>
+                <div class="coupon-box">
+                  <span class="eyebrow">PROMO CODE</span>
+                  <div class="coupon-input-row">
+                    <input id="coupon-input" placeholder="Enter code (e.g. CAMPUS10)" />
+                    <button type="button" class="mini-button dark" id="coupon-action-btn">Apply</button>
+                  </div>
+                  <div class="coupon-chips" id="coupon-chips"></div>
+                </div>
+
+                <div class="summary-line"><span>Subtotal</span><b id="summary-subtotal">&#8377;0</b></div>
+                <div class="summary-line discount-line" id="summary-discount-row" style="display:none">
+                  <span id="summary-discount-label">Discount</span><b id="summary-discount-val">-&#8377;0</b>
+                </div>
+                <div class="summary-line"><span>Est. kitchen prep</span><b id="summary-prep">~8 mins</b></div>
+                <div class="summary-line"><span>Pickup fee</span><b>Free</b></div>
+                <div class="summary-total"><span>Total</span><b id="summary-total">&#8377;0</b></div>
+
+                <label class="note-label">
+                  Pickup time slot
+                  <select id="pickup-slot">
+                    <option value="ASAP (10–15 mins)">ASAP (10–15 mins)</option>
+                    <option value="Morning Break (10:45 AM)">Morning Break (10:45 AM)</option>
+                    <option value="Lunch Break (12:45 PM)">Lunch Break (12:45 PM)</option>
+                    <option value="Afternoon Break (3:15 PM)">Afternoon Break (3:15 PM)</option>
+                    <option value="Evening (4:45 PM)">Evening (4:45 PM)</option>
+                  </select>
+                </label>
+
+                <label class="note-label">
+                  Note for the canteen
+                  <textarea id="draft-note" rows="3" placeholder="Less spicy, extra chutney, no onions..."></textarea>
+                </label>
+
+                <button type="button" class="button button-dark full-button" id="place-order-btn">
+                  <span id="place-order-text">Place order</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <small class="secure-note">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  Pay at pickup &middot; No online payment required
+                </small>
+              </aside>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <span>&copy; 2026 CampusBite</span>
+          <span>Use code <b>CAMPUS10</b> or <b>BREAK20</b> at checkout <span class="heart">&hearts;</span></span>
+          <span>Fresh food. Less waiting.</span>
+        </footer>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+          <a href="./index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>Menu</span></a>
+          <a href="./cart.html" class="active"><span class="bottom-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><b id="mobile-cart-badge" style="display:none">0</b></span><span>Cart</span></a>
+          <a href="./orders.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>Orders</span></a>
+          <a href="./orders.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="mobile-account-label">Account</span></a>
+        </nav>
+
+        <div class="toast" id="toast" style="display:none"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = window.location.port === "5000" ? "/api" : "http://localhost:5000/api";
+      const IMG_FALLBACK = "./images/food-fallback.svg";
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const formatPrice = (n) => `₹${Number(n || 0).toFixed(0)}`;
+      const imgUrl = (s) => (!s ? IMG_FALLBACK : s.startsWith("/images/") ? `.${s}` : s);
+      const loadJson = (k, d) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch { return d; } };
+
+      const user = loadJson("canteen_user", null);
+      if (!user) window.location.replace("./login.html");
+
+      if (user) {
+        const first = user.name ? user.name.split(" ")[0] : "User";
+        document.getElementById("nav-avatar").textContent = user.name ? user.name[0].toUpperCase() : "U";
+        document.getElementById("nav-first-name").textContent = first;
+        document.getElementById("mobile-account-label").textContent = first;
+      }
+
+      const SVG = {
+        plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+        minus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        tag: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>',
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        clearTimeout(toastTimer);
+        if (!msg) { el.style.display = "none"; return; }
+        el.innerHTML = `${SVG.check}${esc(msg)}`;
+        el.style.display = "flex";
+        toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+      }
+
+      const flash = sessionStorage.getItem("canteen_flash");
+      if (flash) { sessionStorage.removeItem("canteen_flash"); showToast(flash); }
+
+      function logout() {
+        localStorage.removeItem("canteen_token");
+        localStorage.removeItem("canteen_user");
+        localStorage.removeItem("canteen_cart");
+        localStorage.removeItem("canteen_draft_note");
+        window.location.href = "./index.html";
+      }
+      document.getElementById("logout-btn").onclick = logout;
+      document.getElementById("drawer-logout").onclick = logout;
+      document.getElementById("drawer-toggle").onclick = () => {
+        const d = document.getElementById("mobile-drawer");
+        d.style.display = d.style.display === "none" ? "flex" : "none";
+      };
+
+      let coupons = [];
+      let appliedCode = "";
+      let placing = false;
+
+      document.getElementById("draft-note").value = localStorage.getItem("canteen_draft_note") || "";
+      document.getElementById("draft-note").addEventListener("input", (e) => localStorage.setItem("canteen_draft_note", e.target.value));
+      document.getElementById("coupon-input").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase(); });
+
+      function getCart() { return loadJson("canteen_cart", []); }
+      function saveCart(next) { localStorage.setItem("canteen_cart", JSON.stringify(next)); renderCart(); }
+
+      function getDiscount(subtotal) {
+        const rule = coupons.find((c) => c.code === appliedCode);
+        if (!rule || subtotal <= 0 || subtotal < rule.minSubtotal) return 0;
+        const d = rule.type === "percent" ? Math.min(rule.maxDiscount, Math.round((subtotal * rule.value) / 100)) : rule.value;
+        return Math.min(subtotal - 1, d);
+      }
+
+      function renderCart() {
+        const cart = getCart();
+        const totalQty = cart.reduce((s, x) => s + x.quantity, 0);
+        const b1 = document.getElementById("nav-cart-count"); b1.textContent = totalQty; b1.style.display = totalQty > 0 ? "grid" : "none";
+        const b2 = document.getElementById("mobile-cart-badge"); b2.textContent = totalQty; b2.style.display = totalQty > 0 ? "grid" : "none";
+
+        const isEmpty = cart.length === 0;
+        document.getElementById("clear-cart-btn").style.display = isEmpty ? "none" : "inline-flex";
+        document.getElementById("cart-empty").style.display = isEmpty ? "block" : "none";
+        document.getElementById("cart-layout").style.display = isEmpty ? "none" : "grid";
+        if (isEmpty) return;
+
+        let subtotal = 0;
+        let estPrep = 0;
+        document.getElementById("cart-items-list").innerHTML = cart.map((item) => {
+          subtotal += item.price * item.quantity;
+          if ((item.prepTime || 8) > estPrep) estPrep = item.prepTime || 8;
+          return `
+            <div class="cart-item">
+              <img src="${esc(imgUrl(item.image))}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'" alt="${esc(item.name)}" />
+              <div class="cart-item-info">
+                <b>${esc(item.name)}</b>
+                <span>${formatPrice(item.price)} each &middot; ~${item.prepTime || 8} min prep</span>
+                <div class="qty-control">
+                  <button type="button" data-action="qty" data-id="${esc(item._id)}" data-delta="-1">${SVG.minus}</button>
+                  <b>${item.quantity}</b>
+                  <button type="button" data-action="qty" data-id="${esc(item._id)}" data-delta="1">${SVG.plus}</button>
+                </div>
+              </div>
+              <div class="cart-item-end">
+                <strong>${formatPrice(item.price * item.quantity)}</strong>
+                <button type="button" class="icon-button danger" title="Remove item" data-action="remove" data-id="${esc(item._id)}">${SVG.trash}</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        const discount = getDiscount(subtotal);
+        const total = Math.max(0, subtotal - discount);
+        document.getElementById("summary-subtotal").textContent = formatPrice(subtotal);
+        document.getElementById("summary-prep").textContent = `~${estPrep} mins`;
+        document.getElementById("summary-total").textContent = formatPrice(total);
+
+        const discRow = document.getElementById("summary-discount-row");
+        if (discount > 0) {
+          discRow.style.display = "flex";
+          document.getElementById("summary-discount-label").textContent = `Discount (${appliedCode})`;
+          document.getElementById("summary-discount-val").textContent = `-${formatPrice(discount)}`;
+        } else { discRow.style.display = "none"; }
+
+        const cBtn = document.getElementById("coupon-action-btn");
+        cBtn.className = appliedCode ? "mini-button red" : "mini-button dark";
+        cBtn.textContent = appliedCode ? "Remove" : "Apply";
+
+        document.getElementById("coupon-chips").innerHTML = coupons.map((c) =>
+          `<button type="button" class="coupon-chip ${appliedCode === c.code ? "active" : ""}" data-coupon="${esc(c.code)}" title="${esc(c.label)}">${SVG.tag} ${esc(c.code)}</button>`
+        ).join("");
+
+        document.getElementById("place-order-btn").disabled = placing;
+        document.getElementById("place-order-text").textContent = placing ? "Placing order..." : `Place order · ${formatPrice(total)}`;
+      }
+
+      function applyCoupon(raw) {
+        const code = String(raw || "").trim().toUpperCase();
+        if (!code) return;
+        const rule = coupons.find((c) => c.code === code);
+        const subtotal = getCart().reduce((s, x) => s + x.price * x.quantity, 0);
+        if (!rule) return showToast("Invalid coupon code");
+        if (subtotal < rule.minSubtotal) return showToast(`${rule.code} requires minimum order ${formatPrice(rule.minSubtotal)}`);
+        appliedCode = rule.code;
+        document.getElementById("coupon-input").value = rule.code;
+        showToast(`Coupon ${rule.code} applied!`);
+        renderCart();
+      }
+
+      document.getElementById("clear-cart-btn").addEventListener("click", () => {
+        appliedCode = "";
+        document.getElementById("coupon-input").value = "";
+        document.getElementById("draft-note").value = "";
+        localStorage.setItem("canteen_draft_note", "");
+        saveCart([]);
+      });
+
+      document.getElementById("coupon-action-btn").addEventListener("click", () => {
+        if (appliedCode) { appliedCode = ""; document.getElementById("coupon-input").value = ""; renderCart(); }
+        else applyCoupon(document.getElementById("coupon-input").value);
+      });
+
+      document.getElementById("coupon-chips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-coupon]");
+        if (b) applyCoupon(b.dataset.coupon);
+      });
+
+      document.getElementById("cart-items-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.action === "qty") {
+          const d = Number(btn.dataset.delta);
+          saveCart(getCart().map((x) => (x._id === id ? { ...x, quantity: x.quantity + d } : x)).filter((x) => x.quantity > 0));
+        } else if (btn.dataset.action === "remove") {
+          showToast("Item removed from cart");
+          saveCart(getCart().filter((x) => x._id !== id));
+        }
+      });
+
+      document.getElementById("place-order-btn").addEventListener("click", async () => {
+        const cart = getCart();
+        if (!cart.length || placing) return;
+        placing = true;
+        renderCart();
+        try {
+          const subtotal = cart.reduce((s, x) => s + x.price * x.quantity, 0);
+          const discount = getDiscount(subtotal);
+          const res = await fetch(`${API_BASE}/orders`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${localStorage.getItem("canteen_token") || ""}`,
+            },
+            body: JSON.stringify({
+              items: cart.map((x) => ({ foodId: x._id, quantity: x.quantity })),
+              note: document.getElementById("draft-note").value,
+              pickupSlot: document.getElementById("pickup-slot").value,
+              couponCode: discount > 0 ? appliedCode : "",
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || "Could not place order");
+          localStorage.setItem("canteen_cart", "[]");
+          localStorage.setItem("canteen_draft_note", "");
+          sessionStorage.setItem("canteen_flash", `Order ${data.order.orderNumber} placed successfully`);
+          window.location.href = "./orders.html";
+        } catch (err) {
+          placing = false;
+          showToast(err.message || "Could not place order. Please try again.");
+          renderCart();
+        }
+      });
+
+      renderCart();
+      fetch(`${API_BASE}/orders/coupons`).then((r) => (r.ok ? r.json() : [])).then((list) => { coupons = Array.isArray(list) ? list : []; renderCart(); }).catch(() => {});
+    </script>
+  </body>
+</html>

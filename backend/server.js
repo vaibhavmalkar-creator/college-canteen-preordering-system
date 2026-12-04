@@ -1,4 +1,6 @@
 import crypto from "crypto";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -380,9 +382,23 @@ function adminOnly(req, res, next) {
 // ============================================================================
 // 5. EXPRESS APP & API ROUTES
 // ============================================================================
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendDir = path.resolve(__dirname, "../frontend");
+
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      const configured = process.env.CLIENT_ORIGIN;
+      if (!origin || origin === "null" || origin.startsWith("http://localhost") || origin.startsWith("http://127.0.0.1") || !configured || configured === "*" || origin === configured) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+  })
+);
 app.use(express.json({ limit: "1mb" }));
+app.use(express.static(frontendDir));
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "CampusBite API", db: "mysql" });
@@ -589,6 +605,20 @@ app.get("/api/orders/stats/summary", protect, adminOnly, async (_req, res) => {
   const topItems = [...itemCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name, quantity]) => ({ name, quantity }));
 
   res.json({ todayOrders: todayOrders.length, pendingOrders, completed, todaySales, avgRating, ratingCount: rated.length, topItems });
+});
+
+const CLEAN_PAGE_ROUTES = {
+  "/login": "login.html",
+  "/register": "register.html",
+  "/cart": "cart.html",
+  "/orders": "orders.html",
+  "/admin": "admin.html",
+};
+
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api")) return next();
+  const pageFile = CLEAN_PAGE_ROUTES[req.path] || "index.html";
+  res.sendFile(path.join(frontendDir, pageFile));
 });
 
 app.use((err, _req, res, _next) => {

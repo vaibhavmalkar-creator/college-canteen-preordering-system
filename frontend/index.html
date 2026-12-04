@@ -4,8 +4,578 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f7f3" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>CampusBite | College Canteen</title>
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body><div id="root"></div><script type="module" src="/src/App.jsx"></script></body>
+  <body>
+    <div id="root">
+      <div class="app-shell">
+        <!-- Header & Navigation -->
+        <header class="topbar">
+          <a href="./index.html" class="brand">
+            <img src="./favicon.svg" alt="CampusBite logo" width="40" height="40" class="brand-svg" />
+            <span class="brand-wordmark">
+              <span class="brand-name">Campus<span class="brand-accent">Bite</span></span>
+              <small>CAMPUS CANTEEN &middot; PRE-ORDER</small>
+            </span>
+          </a>
+
+          <nav class="main-nav">
+            <a class="active" href="./index.html" id="nav-menu-link">Menu</a>
+            <a href="./orders.html" id="nav-orders-link" style="display:none">My orders</a>
+            <a href="./admin.html" id="nav-admin-link" style="display:none">Admin dashboard</a>
+          </nav>
+
+          <div class="top-actions">
+            <a href="./cart.html" class="cart-button" id="nav-cart-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Cart</span>
+              <b id="nav-cart-count" style="display:none">0</b>
+            </a>
+            <div id="nav-user-slot">
+              <a class="button button-dark button-small desktop-login" href="./login.html">
+                Log in
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+            <button type="button" class="icon-button mobile-menu-toggle" id="drawer-toggle" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="mobile-drawer" id="mobile-drawer" style="display:none"></div>
+
+        <main class="main-content">
+          <!-- Hero Section -->
+          <section class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> THE CAMPUS FOOD EXPERIENCE</div>
+              <h1>Your break.<br /><em>Your favourite bite.</em></h1>
+              <p>Skip the queue, not the good food. Pre-order hot snacks, North &amp; South Indian meals, combos, and chilled shakes straight from your campus canteen.</p>
+              <div class="hero-cta-row">
+                <a href="#menu" class="button button-dark">
+                  Explore <span id="hero-dish-count">26</span> dishes
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <div class="live-queue-pill" id="live-queue-pill">
+                  <span class="live-dot"></span><span><b>0</b> active in kitchen &middot; ~5 min wait</span>
+                </div>
+              </div>
+              <div class="hero-meta">
+                <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Break-slot pickup</span>
+                <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Code CAMPUS10 (10% off)</span>
+                <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> <span id="hero-meta-count">26</span> fresh dishes</span>
+              </div>
+            </div>
+
+            <div class="hero-showcase">
+              <div class="hero-showcase-head">
+                <span class="eyebrow"><span class="eyebrow-dot"></span> TODAY'S CANTEEN PICKS</span>
+                <span class="hero-badge-pill">HOT &amp; FRESH &middot; CANTEEN BITES</span>
+              </div>
+              <div class="hero-bento">
+                <button type="button" class="hero-bento-tile" data-hero-dish="Vada Pav & Chai Combo" style="border:0;padding:0;cursor:pointer;text-align:left;">
+                  <img src="./images/vada-pav-chai-combo.jpg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="Vada Pav &amp; Chai" />
+                  <div class="hero-bento-caption"><span>Vada Pav &amp; Chai</span><b>&#8377;28</b></div>
+                </button>
+                <button type="button" class="hero-bento-tile" data-hero-dish="Veg Biryani with Raita" style="border:0;padding:0;cursor:pointer;text-align:left;">
+                  <img src="./images/veg-biryani.jpg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="Veg Biryani" />
+                  <div class="hero-bento-caption"><span>Veg Biryani</span><b>&#8377;110</b></div>
+                </button>
+                <button type="button" class="hero-bento-tile" data-hero-dish="Cheese Garlic Toast" style="border:0;padding:0;cursor:pointer;text-align:left;">
+                  <img src="./images/cheese-garlic-toast.jpg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="Garlic Toast" />
+                  <div class="hero-bento-caption"><span>Garlic Toast</span><b>&#8377;60</b></div>
+                </button>
+                <button type="button" class="hero-bento-tile" data-hero-dish="Oreo Thick Shake" style="border:0;padding:0;cursor:pointer;text-align:left;">
+                  <img src="./images/oreo-shake.jpg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="Oreo Shake" />
+                  <div class="hero-bento-caption"><span>Oreo Shake</span><b>&#8377;70</b></div>
+                </button>
+              </div>
+              <div class="hero-showcase-foot">
+                <span class="note-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <div class="hero-foot-copy"><b>More break time, less waiting</b><small>Pre-order before the bell rings &amp; pick up fresh</small></div>
+                <a href="#menu" class="mini-button green">Browse menu</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Menu Controls & Food Grid -->
+          <section class="menu-section" id="menu">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">MADE FRESH FOR YOU</div>
+                <h2>What are you craving?</h2>
+                <p>Browse <span id="heading-dish-count">0</span> dishes across snacks, full meals, drinks, desserts &amp; value combos.</p>
+              </div>
+              <div class="menu-controls">
+                <div class="search-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="menu-search" placeholder="Search dishes, tags..." />
+                  <button type="button" id="menu-search-clear" aria-label="Clear search" style="display:none">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+                <label class="sort-box" aria-label="Sort menu">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+                  <select id="menu-sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="prep-asc">Fastest Prep</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="category-row" id="category-row">
+              <button type="button" data-action="set-category" data-category="All" class="category-pill selected">All<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Favorites" class="category-pill">&hearts; Favorites<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Snacks" class="category-pill">Snacks<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Meals" class="category-pill">Meals<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Drinks" class="category-pill">Drinks<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Desserts" class="category-pill">Desserts<span class="pill-count">0</span></button>
+              <button type="button" data-action="set-category" data-category="Combos" class="category-pill">Combos<span class="pill-count">0</span></button>
+            </div>
+
+            <div class="tag-filter-row" id="tag-filter-row">
+              <button type="button" data-action="set-tag" data-tag="All" class="tag-chip active"><span>All styles</span></button>
+              <button type="button" data-action="set-tag" data-tag="Popular" class="tag-chip"><span>Popular</span></button>
+              <button type="button" data-action="set-tag" data-tag="Quick" class="tag-chip"><span>Under 5 min</span></button>
+              <button type="button" data-action="set-tag" data-tag="Spicy" class="tag-chip"><span>Spicy</span></button>
+              <button type="button" data-action="set-tag" data-tag="Chef Special" class="tag-chip"><span>Chef Special</span></button>
+              <button type="button" data-action="set-tag" data-tag="Value Deal" class="tag-chip"><span>Value Deal</span></button>
+            </div>
+
+            <div class="food-grid" id="food-grid"><div class="empty-state">Loading menu...</div></div>
+          </section>
+
+          <section class="promo-strip">
+            <div class="promo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <b>Campus Promo Codes: CAMPUS10 &middot; BREAK20 &middot; COMBO15</b>
+              <span>Apply a code in your cart for instant student discounts on break pre-orders.</span>
+            </div>
+            <span class="promo-tag">CAMPUS MADE EASY</span>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <span>&copy; 2026 CampusBite</span>
+          <span>Use code <b>CAMPUS10</b> or <b>BREAK20</b> at checkout <span class="heart">&hearts;</span></span>
+          <span>Fresh food. Less waiting.</span>
+        </footer>
+
+        <div class="floating-cart-bar" id="floating-cart" style="display:none">
+          <div><b id="float-cart-count">0 items in cart</b><span id="float-cart-sub">Subtotal &#8377;0</span></div>
+          <a href="./cart.html" class="button button-dark button-small">
+            Checkout
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation">
+          <a href="./index.html" class="active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span>Menu</span>
+          </a>
+          <a href="./cart.html">
+            <span class="bottom-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <b id="mobile-cart-badge" style="display:none">0</b>
+            </span>
+            <span>Cart</span>
+          </a>
+          <a href="./login.html" id="mobile-orders-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+            <span>Orders</span>
+          </a>
+          <a href="./login.html" id="mobile-account-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="mobile-account-label">Log in</span>
+          </a>
+        </nav>
+
+        <!-- Dish Quick-View Modal -->
+        <div class="modal-backdrop" id="dish-modal" style="display:none">
+          <div class="dish-modal" id="dish-modal-box">
+            <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <img class="modal-image" id="modal-img" src="./images/food-fallback.svg" onerror="this.onerror=null;this.src='./images/food-fallback.svg'" alt="Dish" />
+            <div class="modal-body">
+              <div class="modal-meta-row">
+                <span class="food-category inline" id="modal-cat">Snacks</span>
+                <span class="prep-inline" id="modal-prep">~8 mins</span>
+                <span class="prep-inline" id="modal-cal" style="display:none"></span>
+                <button type="button" class="fav-pill" id="modal-fav-btn">Save</button>
+              </div>
+              <div class="modal-title-row"><h2 id="modal-name"></h2><b id="modal-price"></b></div>
+              <p id="modal-desc"></p>
+              <div class="food-tags" id="modal-tags"></div>
+              <div class="addon-section">
+                <span class="eyebrow">CUSTOMIZE YOUR ORDER (OPTIONAL)</span>
+                <div class="addon-chips" id="modal-addons">
+                  <button type="button" class="tag-chip" data-addon="Extra green chutney">Extra green chutney</button>
+                  <button type="button" class="tag-chip" data-addon="Less spicy">Less spicy</button>
+                  <button type="button" class="tag-chip" data-addon="No onions">No onions</button>
+                  <button type="button" class="tag-chip" data-addon="Extra butter/cheese">Extra butter/cheese</button>
+                  <button type="button" class="tag-chip" data-addon="Pack takeaway">Pack takeaway</button>
+                </div>
+              </div>
+              <div class="modal-actions">
+                <div class="qty-control modal-qty">
+                  <button type="button" id="modal-minus">-</button>
+                  <b id="modal-qty">1</b>
+                  <button type="button" id="modal-plus">+</button>
+                </div>
+                <button type="button" class="button button-dark modal-add-btn" id="modal-add-btn">Add 1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" style="display:none"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = window.location.port === "5000" ? "/api" : "http://localhost:5000/api";
+      const IMG_FALLBACK = "./images/food-fallback.svg";
+      const FOOD_CATEGORIES = ["Snacks", "Meals", "Drinks", "Desserts", "Combos"];
+
+      const SVG = {
+        heart: (filled) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        clock: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+        minus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+        logout: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>',
+      };
+
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const formatPrice = (n) => `₹${Number(n || 0).toFixed(0)}`;
+      const imgUrl = (s) => (!s ? IMG_FALLBACK : s.startsWith("/images/") ? `.${s}` : s);
+      const loadJson = (k, d) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch { return d; } };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        clearTimeout(toastTimer);
+        if (!msg) { el.style.display = "none"; return; }
+        el.innerHTML = `${SVG.check}${esc(msg)}`;
+        el.style.display = "flex";
+        toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+      }
+
+      const state = {
+        foods: [],
+        loading: true,
+        category: "All",
+        tagFilter: "All",
+        search: "",
+        sortBy: "featured",
+        modalFood: null,
+        modalQty: 1,
+        modalAddons: [],
+      };
+
+      function getCart() { return loadJson("canteen_cart", []); }
+      function getFavs() { return loadJson("canteen_favorites", []); }
+
+      function syncHeaderAndCart() {
+        const user = loadJson("canteen_user", null);
+        const isAdmin = user && user.role === "ADMIN";
+        const cart = getCart();
+        const count = cart.reduce((s, x) => s + x.quantity, 0);
+        const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
+
+        document.getElementById("nav-menu-link").style.display = isAdmin ? "none" : "inline-block";
+        document.getElementById("nav-orders-link").style.display = user && !isAdmin ? "inline-block" : "none";
+        document.getElementById("nav-admin-link").style.display = isAdmin ? "inline-block" : "none";
+        document.getElementById("nav-cart-btn").style.display = isAdmin ? "none" : "flex";
+        document.getElementById("mobile-bottom-nav").style.display = isAdmin ? "none" : "";
+
+        const badge = document.getElementById("nav-cart-count");
+        badge.textContent = count;
+        badge.style.display = count > 0 ? "grid" : "none";
+
+        const mBadge = document.getElementById("mobile-cart-badge");
+        mBadge.textContent = count;
+        mBadge.style.display = count > 0 ? "grid" : "none";
+
+        const userSlot = document.getElementById("nav-user-slot");
+        if (user) {
+          const initial = user.name ? user.name[0].toUpperCase() : "U";
+          const first = user.name ? user.name.split(" ")[0] : "User";
+          userSlot.innerHTML = `<div class="user-chip"><span class="avatar">${esc(initial)}</span><span class="user-name">${esc(first)}</span><button type="button" class="icon-button" id="logout-btn" title="Log out">${SVG.logout}</button></div>`;
+          document.getElementById("logout-btn").onclick = logout;
+          document.getElementById("mobile-orders-link").href = "./orders.html";
+          document.getElementById("mobile-account-link").href = "./orders.html";
+          document.getElementById("mobile-account-label").textContent = first;
+        }
+
+        const drawer = document.getElementById("mobile-drawer");
+        drawer.innerHTML = isAdmin
+          ? `<a class="active" href="./admin.html">Admin Dashboard</a><button type="button" class="button button-light full-button" id="drawer-logout">Log out (${esc(user.name)})</button>`
+          : `<a class="active" href="./index.html">Explore Menu</a>
+             <a href="./cart.html">Cart (${count})</a>
+             ${user ? '<a href="./orders.html">My Orders</a>' : ""}
+             ${user ? `<button type="button" class="button button-light full-button" id="drawer-logout">Log out (${esc(user.name)})</button>` : '<div class="mobile-drawer-auth"><a class="button button-dark full-button" href="./login.html">Log in</a><a class="button button-light full-button" href="./register.html">Create account</a></div>'}`;
+        if (document.getElementById("drawer-logout")) document.getElementById("drawer-logout").onclick = logout;
+
+        const floatBar = document.getElementById("floating-cart");
+        if (count > 0 && !isAdmin) {
+          floatBar.style.display = "flex";
+          document.getElementById("float-cart-count").textContent = `${count} ${count === 1 ? "item" : "items"} in cart`;
+          document.getElementById("float-cart-sub").textContent = `Subtotal ${formatPrice(total)}`;
+        } else {
+          floatBar.style.display = "none";
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("canteen_token");
+        localStorage.removeItem("canteen_user");
+        localStorage.removeItem("canteen_cart");
+        localStorage.removeItem("canteen_draft_note");
+        window.location.reload();
+      }
+
+      document.getElementById("drawer-toggle").addEventListener("click", () => {
+        const d = document.getElementById("mobile-drawer");
+        d.style.display = d.style.display === "none" ? "flex" : "none";
+      });
+
+      function addToCart(food, qty = 1, addonsText = "") {
+        const cart = getCart();
+        const found = cart.find((x) => x._id === food._id);
+        if (found) found.quantity += qty;
+        else cart.push({ ...food, quantity: qty });
+        localStorage.setItem("canteen_cart", JSON.stringify(cart));
+        if (addonsText.trim()) {
+          const prev = localStorage.getItem("canteen_draft_note") || "";
+          localStorage.setItem("canteen_draft_note", `${prev ? `${prev}; ` : ""}${food.name}: ${addonsText.trim()}`.slice(0, 300));
+        }
+        showToast(`${food.name} added to cart`);
+        syncHeaderAndCart();
+        renderMenu();
+      }
+
+      function changeQty(id, delta) {
+        const next = getCart().map((x) => (x._id === id ? { ...x, quantity: x.quantity + delta } : x)).filter((x) => x.quantity > 0);
+        localStorage.setItem("canteen_cart", JSON.stringify(next));
+        syncHeaderAndCart();
+        renderMenu();
+      }
+
+      function toggleFav(food) {
+        let favs = getFavs();
+        if (favs.includes(food._id)) {
+          favs = favs.filter((id) => id !== food._id);
+          showToast(`Removed ${food.name} from favorites`);
+        } else {
+          favs.push(food._id);
+          showToast(`Saved ${food.name} to favorites`);
+        }
+        localStorage.setItem("canteen_favorites", JSON.stringify(favs));
+        renderMenu();
+        if (state.modalFood) updateModalFav();
+      }
+
+      function renderMenu() {
+        const favs = getFavs();
+        const cart = getCart();
+
+        const counts = { All: state.foods.length, Favorites: state.foods.filter((f) => favs.includes(f._id)).length };
+        for (const c of FOOD_CATEGORIES) counts[c] = state.foods.filter((f) => f.category === c).length;
+
+        document.querySelectorAll("#category-row .category-pill").forEach((btn) => {
+          const cat = btn.dataset.category;
+          btn.classList.toggle("selected", state.category === cat);
+          const span = btn.querySelector(".pill-count");
+          if (span) span.textContent = counts[cat] ?? 0;
+        });
+
+        document.querySelectorAll("#tag-filter-row .tag-chip").forEach((btn) => {
+          btn.classList.toggle("active", state.tagFilter === btn.dataset.tag);
+        });
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.foods.filter((food) => {
+          const matchCat = state.category === "All" ? true : state.category === "Favorites" ? favs.includes(food._id) : food.category === state.category;
+          const hay = `${food.name} ${food.description || ""} ${(food.tags || []).join(" ")} ${food.spiceLevel || ""}`.toLowerCase();
+          const matchTag = state.tagFilter === "All" ? true : state.tagFilter === "Quick" ? (food.prepTime || 8) <= 5 : (food.tags || []).includes(state.tagFilter);
+          return matchCat && hay.includes(q) && matchTag;
+        });
+
+        if (state.sortBy === "price-asc") filtered.sort((a, b) => a.price - b.price);
+        if (state.sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+        if (state.sortBy === "prep-asc") filtered.sort((a, b) => (a.prepTime || 8) - (b.prepTime || 8));
+
+        const grid = document.getElementById("food-grid");
+        if (state.loading) { grid.innerHTML = '<div class="empty-state">Loading menu...</div>'; return; }
+        if (!filtered.length) { grid.innerHTML = '<div class="empty-state">No dishes match your current filters. <button type="button" class="text-button" data-action="reset-filters">Reset filters</button></div>'; return; }
+
+        grid.innerHTML = filtered.map((food) => {
+          const item = cart.find((x) => x._id === food._id);
+          const qty = item ? item.quantity : 0;
+          const isFav = favs.includes(food._id);
+          const tags = Array.isArray(food.tags) ? food.tags.slice(0, 2).map((t) => `<span>${esc(t)}</span>`).join("") : "";
+          const spiceCls = food.spiceLevel ? `spice-${esc(food.spiceLevel.toLowerCase())}` : "";
+          return `
+            <article class="food-card ${!food.available ? "unavailable" : ""}">
+              <div class="food-image" data-action="open-dish" data-id="${esc(food._id)}" role="button" tabindex="0">
+                <img src="${esc(imgUrl(food.image))}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'" alt="${esc(food.name)}" loading="lazy" />
+                <span class="food-category">${esc(food.category)}</span>
+                <button type="button" class="fav-button ${isFav ? "liked" : ""}" aria-label="Save to favorites" data-action="toggle-fav" data-id="${esc(food._id)}">${SVG.heart(isFav)}</button>
+                <span class="prep-badge">${SVG.clock} ~${food.prepTime || 8}m</span>
+                ${food.spiceLevel ? `<span class="spice-badge ${spiceCls}">${esc(food.spiceLevel)}</span>` : ""}
+                ${!food.available ? '<span class="sold-out">Unavailable</span>' : ""}
+              </div>
+              <div class="food-info">
+                <div class="food-title-row">
+                  <h3 data-action="open-dish" data-id="${esc(food._id)}"><span class="veg-mark" title="Vegetarian"><span></span></span>${esc(food.name)}</h3>
+                  <b>${formatPrice(food.price)}</b>
+                </div>
+                <p>${esc(food.description)}</p>
+                <div class="food-tags">${tags}${food.calories ? `<span class="cal-chip">${food.calories} kcal</span>` : ""}</div>
+                ${qty > 0
+                  ? `<div class="card-stepper"><button type="button" data-action="cart-qty" data-id="${esc(food._id)}" data-delta="-1">${SVG.minus}</button><span>${qty} in cart</span><button type="button" data-action="cart-qty" data-id="${esc(food._id)}" data-delta="1">${SVG.plus}</button></div>`
+                  : `<button class="add-button" ${!food.available ? "disabled" : ""} data-action="add-cart" data-id="${esc(food._id)}">${SVG.plus} Add to cart</button>`}
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      function updateModalFav() {
+        const btn = document.getElementById("modal-fav-btn");
+        const isFav = getFavs().includes(state.modalFood._id);
+        btn.className = `fav-pill ${isFav ? "liked" : ""}`;
+        btn.innerHTML = `${SVG.heart(isFav)} ${isFav ? "Saved" : "Save"}`;
+      }
+
+      function openDishModal(food) {
+        state.modalFood = food;
+        state.modalQty = 1;
+        state.modalAddons = [];
+        document.getElementById("modal-img").src = imgUrl(food.image);
+        document.getElementById("modal-img").alt = food.name;
+        document.getElementById("modal-cat").textContent = food.category;
+        document.getElementById("modal-prep").textContent = `~${food.prepTime || 8} mins`;
+        const calEl = document.getElementById("modal-cal");
+        if (food.calories) { calEl.textContent = `· ${food.calories} kcal`; calEl.style.display = "inline-flex"; }
+        else { calEl.style.display = "none"; }
+        document.getElementById("modal-name").textContent = food.name;
+        document.getElementById("modal-price").textContent = formatPrice(food.price);
+        document.getElementById("modal-desc").textContent = food.description || "";
+        document.getElementById("modal-tags").innerHTML = (food.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
+        document.querySelectorAll("#modal-addons .tag-chip").forEach((b) => b.classList.remove("active"));
+        updateModalFav();
+        updateModalFooter();
+        document.getElementById("dish-modal").style.display = "grid";
+      }
+
+      function updateModalFooter() {
+        document.getElementById("modal-qty").textContent = state.modalQty;
+        const addBtn = document.getElementById("modal-add-btn");
+        addBtn.disabled = !state.modalFood.available;
+        addBtn.textContent = state.modalFood.available ? `Add ${state.modalQty} · ${formatPrice(state.modalFood.price * state.modalQty)}` : "Currently unavailable";
+      }
+
+      function closeModal() { state.modalFood = null; document.getElementById("dish-modal").style.display = "none"; }
+
+      document.getElementById("menu-search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        document.getElementById("menu-search-clear").style.display = state.search ? "grid" : "none";
+        renderMenu();
+      });
+      document.getElementById("menu-search-clear").addEventListener("click", () => {
+        state.search = "";
+        document.getElementById("menu-search").value = "";
+        document.getElementById("menu-search-clear").style.display = "none";
+        renderMenu();
+      });
+      document.getElementById("menu-sort").addEventListener("change", (e) => { state.sortBy = e.target.value; renderMenu(); });
+      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+      document.getElementById("dish-modal").addEventListener("click", (e) => { if (e.target.id === "dish-modal") closeModal(); });
+      document.getElementById("modal-fav-btn").addEventListener("click", () => { if (state.modalFood) toggleFav(state.modalFood); });
+      document.getElementById("modal-minus").addEventListener("click", () => { state.modalQty = Math.max(1, state.modalQty - 1); updateModalFooter(); });
+      document.getElementById("modal-plus").addEventListener("click", () => { state.modalQty = Math.min(20, state.modalQty + 1); updateModalFooter(); });
+      document.getElementById("modal-addons").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-addon]");
+        if (!b) return;
+        const val = b.dataset.addon;
+        state.modalAddons = state.modalAddons.includes(val) ? state.modalAddons.filter((x) => x !== val) : [...state.modalAddons, val];
+        b.classList.toggle("active", state.modalAddons.includes(val));
+      });
+      document.getElementById("modal-add-btn").addEventListener("click", () => {
+        if (!state.modalFood) return;
+        const food = state.modalFood;
+        const qty = state.modalQty;
+        const note = state.modalAddons.join(", ");
+        closeModal();
+        addToCart(food, qty, note);
+      });
+
+      document.addEventListener("click", (e) => {
+        const hero = e.target.closest("[data-hero-dish]");
+        if (hero) {
+          const found = state.foods.find((f) => f.name === hero.dataset.heroDish);
+          if (found) openDishModal(found);
+          else document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === "set-category") { state.category = btn.dataset.category; renderMenu(); }
+        else if (action === "set-tag") { state.tagFilter = btn.dataset.tag; renderMenu(); }
+        else if (action === "reset-filters") {
+          state.category = "All"; state.tagFilter = "All"; state.search = "";
+          document.getElementById("menu-search").value = "";
+          document.getElementById("menu-search-clear").style.display = "none";
+          renderMenu();
+        } else if (action === "open-dish") {
+          const f = state.foods.find((x) => x._id === id);
+          if (f) openDishModal(f);
+        } else if (action === "toggle-fav") {
+          const f = state.foods.find((x) => x._id === id);
+          if (f) toggleFav(f);
+        } else if (action === "add-cart") {
+          const f = state.foods.find((x) => x._id === id);
+          if (f) addToCart(f, 1, "");
+        } else if (action === "cart-qty") {
+          changeQty(id, Number(btn.dataset.delta));
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && state.modalFood) closeModal();
+        else if (e.key === "Enter" && e.target.matches(".food-image[data-action='open-dish']")) {
+          const f = state.foods.find((x) => x._id === e.target.dataset.id);
+          if (f) openDishModal(f);
+        }
+      });
+
+      syncHeaderAndCart();
+      Promise.all([
+        fetch(`${API_BASE}/foods`).then((r) => (r.ok ? r.json() : [])),
+        fetch(`${API_BASE}/orders/queue-info`).then((r) => (r.ok ? r.json() : { activeOrders: 0, estimatedWaitMinutes: 5 })).catch(() => ({ activeOrders: 0, estimatedWaitMinutes: 5 })),
+      ])
+        .then(([foods, q]) => {
+          state.foods = Array.isArray(foods) ? foods : [];
+          document.getElementById("hero-dish-count").textContent = state.foods.length || 26;
+          document.getElementById("hero-meta-count").textContent = state.foods.length || 26;
+          document.getElementById("heading-dish-count").textContent = state.foods.length;
+          document.getElementById("live-queue-pill").innerHTML = `<span class="live-dot"></span><span><b>${q.activeOrders || 0}</b> active in kitchen &middot; ~${q.estimatedWaitMinutes || 5} min wait</span>`;
+        })
+        .catch(() => {})
+        .finally(() => { state.loading = false; renderMenu(); });
+    </script>
+  </body>
 </html>

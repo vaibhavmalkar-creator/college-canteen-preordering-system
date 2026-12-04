@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Admin KitchenDesk | CampusBite</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-shell">
+        <header class="topbar">
+          <a href="./index.html" class="brand">
+            <img src="./favicon.svg" alt="CampusBite logo" width="40" height="40" class="brand-svg" />
+            <span class="brand-wordmark">
+              <span class="brand-name">Campus<span class="brand-accent">Bite</span></span>
+              <small>CAMPUS CANTEEN &middot; PRE-ORDER</small>
+            </span>
+          </a>
+
+          <nav class="main-nav">
+            <a class="active" href="./admin.html">Admin dashboard</a>
+          </nav>
+
+          <div class="top-actions">
+            <div class="user-chip">
+              <span class="avatar" id="nav-avatar">A</span>
+              <span class="user-name" id="nav-first-name">Admin</span>
+              <button type="button" class="icon-button" id="logout-btn" title="Log out">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+            <button type="button" class="icon-button mobile-menu-toggle" id="drawer-toggle" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="mobile-drawer" id="mobile-drawer" style="display:none">
+          <a class="active" href="./admin.html">Admin Dashboard</a>
+          <button type="button" class="button button-light full-button" id="drawer-logout">Log out</button>
+        </div>
+
+        <main class="main-content">
+          <div class="admin-layout">
+            <aside class="admin-sidebar">
+              <div class="admin-brand">
+                <img src="./favicon.svg" alt="CampusBite logo" width="34" height="34" class="brand-svg" />
+                <div><b>Campus<span class="brand-accent">Bite</span></b><small class="admin-sub-brand">KitchenDesk</small></div>
+              </div>
+              <span class="sidebar-label">WORKSPACE</span>
+              <button type="button" class="side-link chosen" id="nav-orders-tab">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span>Overview &amp; orders</span>
+              </button>
+              <button type="button" class="side-link" id="nav-menu-tab">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                <span>Food management</span>
+              </button>
+              <div class="sidebar-bottom">
+                <span class="admin-avatar">A</span>
+                <span><b>Canteen Admin</b><small>Administrator</small></span>
+              </div>
+            </aside>
+
+            <section class="admin-main">
+              <div class="admin-header">
+                <div>
+                  <div class="eyebrow">CANTEEN CONTROL CENTRE</div>
+                  <h1 id="admin-page-title">Good day, Admin.</h1>
+                  <p id="admin-page-subtitle">Review incoming orders and keep the campus queue moving.</p>
+                </div>
+                <button type="button" class="button button-light" id="admin-refresh-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  Refresh
+                </button>
+              </div>
+
+              <div class="empty-panel" id="admin-loading">Loading dashboard...</div>
+
+              <!-- Overview & Live Orders Panel -->
+              <div id="panel-orders" style="display:none">
+                <div class="stats-grid">
+                  <div class="stat-card"><span class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><span>Today's orders</span><b id="stat-today-orders">0</b></div>
+                  <div class="stat-card"><span class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>Active orders</span><b id="stat-active-orders">0</b></div>
+                  <div class="stat-card"><span class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>Today's sales</span><b id="stat-today-sales">&#8377;0</b></div>
+                  <div class="stat-card"><span class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span id="stat-rating-label">Completed</span><b id="stat-rating-value">0</b></div>
+                </div>
+
+                <div class="top-items-strip" id="top-items-strip" style="display:none"></div>
+
+                <div class="admin-section-head">
+                  <div><h2>Live orders (<span id="admin-live-count">0</span>)</h2><p>Filter by status or search by order number, student, or dish.</p></div>
+                  <span class="live-indicator">&#9679; LIVE UPDATES</span>
+                </div>
+
+                <div class="admin-order-toolbar">
+                  <div class="category-row compact" id="admin-order-filters">
+                    <button type="button" data-filter="ALL" class="category-pill selected">ALL</button>
+                    <button type="button" data-filter="PENDING" class="category-pill">PENDING</button>
+                    <button type="button" data-filter="ACTIVE" class="category-pill">ACTIVE</button>
+                    <button type="button" data-filter="READY" class="category-pill">READY</button>
+                    <button type="button" data-filter="COMPLETED" class="category-pill">COMPLETED</button>
+                  </div>
+                  <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="admin-order-search" placeholder="Search order / student..." />
+                    <button type="button" id="admin-search-clear" style="display:none">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="admin-orders" id="admin-orders-list"></div>
+              </div>
+
+              <!-- Food Management CRUD Panel -->
+              <div id="panel-menu" class="menu-admin-layout" style="display:none">
+                <form class="food-form" id="admin-food-form">
+                  <h2 id="food-form-title">Add a food item</h2>
+                  <label>Food name<input id="food-name" required placeholder="e.g. Paneer Roll" /></label>
+
+                  <div class="form-two">
+                    <label>
+                      Category
+                      <select id="food-category">
+                        <option value="Snacks">Snacks</option>
+                        <option value="Meals">Meals</option>
+                        <option value="Drinks">Drinks</option>
+                        <option value="Desserts">Desserts</option>
+                        <option value="Combos">Combos</option>
+                      </select>
+                    </label>
+                    <label>Price (&#8377;)<input id="food-price" type="number" min="1" required /></label>
+                  </div>
+
+                  <div class="form-two">
+                    <label>Prep time (mins)<input id="food-prep" type="number" min="1" value="8" /></label>
+                    <label>Calories (kcal)<input id="food-calories" type="number" min="0" value="250" /></label>
+                  </div>
+
+                  <div class="form-two">
+                    <label>
+                      Style / Spice
+                      <select id="food-spice">
+                        <option value="Mild">Mild</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Spicy">Spicy</option>
+                        <option value="Sweet">Sweet</option>
+                        <option value="Hot">Hot</option>
+                        <option value="Chilled">Chilled</option>
+                      </select>
+                    </label>
+                    <label>Tags (comma sep.)<input id="food-tags" placeholder="Popular, Spicy" /></label>
+                  </div>
+
+                  <label>Description<textarea id="food-desc" rows="3"></textarea></label>
+                  <label>Image URL<input id="food-image" placeholder="https://... or /images/..." /></label>
+                  <label class="check-label"><input id="food-available" type="checkbox" checked /> Available for ordering</label>
+
+                  <button type="submit" class="button button-dark full-button" id="food-submit-btn">
+                    <span id="food-submit-text">Add to menu</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  </button>
+                  <button type="button" class="button button-light full-button" id="food-cancel-edit" style="display:none">Cancel edit</button>
+                </form>
+
+                <div class="food-admin-list">
+                  <div class="admin-section-head">
+                    <div><h2>Menu items</h2><p id="admin-food-count">0 items in your canteen menu</p></div>
+                  </div>
+                  <div id="admin-food-list"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <span>&copy; 2026 CampusBite</span>
+          <span>Use code <b>CAMPUS10</b> or <b>BREAK20</b> at checkout <span class="heart">&hearts;</span></span>
+          <span>Fresh food. Less waiting.</span>
+        </footer>
+
+        <div class="toast" id="toast" style="display:none"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = window.location.port === "5000" ? "/api" : "http://localhost:5000/api";
+      const IMG_FALLBACK = "./images/food-fallback.svg";
+      const ACTIVE_STATUSES = ["PENDING", "ACCEPTED", "PREPARING", "READY"];
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const formatPrice = (n) => `₹${Number(n || 0).toFixed(0)}`;
+      const imgUrl = (s) => (!s ? IMG_FALLBACK : s.startsWith("/images/") ? `.${s}` : s);
+      const loadJson = (k, d) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch { return d; } };
+
+      const user = loadJson("canteen_user", null);
+      if (!user || user.role !== "ADMIN") window.location.replace("./login.html");
+
+      if (user) {
+        document.getElementById("nav-avatar").textContent = user.name ? user.name[0].toUpperCase() : "A";
+        document.getElementById("nav-first-name").textContent = user.name ? user.name.split(" ")[0] : "Admin";
+      }
+
+      const SVG = {
+        refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        clearTimeout(toastTimer);
+        if (!msg) { el.style.display = "none"; return; }
+        el.innerHTML = `${SVG.check}${esc(msg)}`;
+        el.style.display = "flex";
+        toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+      }
+
+      function logout() {
+        localStorage.removeItem("canteen_token");
+        localStorage.removeItem("canteen_user");
+        localStorage.removeItem("canteen_cart");
+        localStorage.removeItem("canteen_draft_note");
+        window.location.href = "./index.html";
+      }
+      document.getElementById("logout-btn").onclick = logout;
+      document.getElementById("drawer-logout").onclick = logout;
+      document.getElementById("drawer-toggle").onclick = () => {
+        const d = document.getElementById("mobile-drawer");
+        d.style.display = d.style.display === "none" ? "flex" : "none";
+      };
+
+      const adminState = { tab: "orders", orders: [], foods: [], stats: {}, loading: true, filter: "ALL", search: "", editingId: null };
+
+      function switchTab(tab) {
+        adminState.tab = tab;
+        document.getElementById("nav-orders-tab").classList.toggle("chosen", tab === "orders");
+        document.getElementById("nav-menu-tab").classList.toggle("chosen", tab === "menu");
+        document.getElementById("admin-page-title").textContent = tab === "orders" ? "Good day, Admin." : "Food management.";
+        document.getElementById("admin-page-subtitle").textContent = tab === "orders" ? "Review incoming orders and keep the campus queue moving." : "Keep your menu fresh and up to date.";
+        renderPanels();
+      }
+
+      function renderPanels() {
+        document.getElementById("admin-loading").style.display = adminState.loading ? "block" : "none";
+        document.getElementById("panel-orders").style.display = !adminState.loading && adminState.tab === "orders" ? "block" : "none";
+        document.getElementById("panel-menu").style.display = !adminState.loading && adminState.tab === "menu" ? "grid" : "none";
+        if (!adminState.loading) {
+          if (adminState.tab === "orders") renderOrdersPanel();
+          else renderFoodList();
+        }
+      }
+
+      function orderActionsHtml(o) {
+        if (o.status === "PENDING") return `<button type="button" class="mini-button green" data-action="status" data-id="${esc(o._id)}" data-status="ACCEPTED">Accept</button><button type="button" class="mini-button red" data-action="status" data-id="${esc(o._id)}" data-status="REJECTED">Reject</button>`;
+        if (o.status === "ACCEPTED") return `<button type="button" class="mini-button dark" data-action="status" data-id="${esc(o._id)}" data-status="PREPARING">Start preparing</button>`;
+        if (o.status === "PREPARING") return `<button type="button" class="mini-button green" data-action="status" data-id="${esc(o._id)}" data-status="READY">Mark ready</button>`;
+        if (o.status === "READY") return `<button type="button" class="mini-button dark" data-action="status" data-id="${esc(o._id)}" data-status="COMPLETED">Complete</button>`;
+        return '<span class="muted">&mdash;</span>';
+      }
+
+      function renderOrdersPanel() {
+        const s = adminState.stats || {};
+        document.getElementById("stat-today-orders").textContent = s.todayOrders || 0;
+        document.getElementById("stat-active-orders").textContent = adminState.orders.filter((o) => ACTIVE_STATUSES.includes(o.status)).length;
+        document.getElementById("stat-today-sales").textContent = formatPrice(s.todaySales);
+        document.getElementById("stat-rating-label").textContent = s.ratingCount ? `Rating (${s.ratingCount})` : "Completed";
+        document.getElementById("stat-rating-value").innerHTML = s.avgRating ? `${s.avgRating} &#9733;` : (s.completed || 0);
+
+        const top = document.getElementById("top-items-strip");
+        if (Array.isArray(s.topItems) && s.topItems.length) {
+          top.style.display = "flex";
+          top.innerHTML = `<span class="eyebrow">TOP ORDERED TODAY:</span>${s.topItems.map((it) => `<span class="top-item-pill">${esc(it.name)} &times; ${it.quantity}</span>`).join("")}`;
+        } else top.style.display = "none";
+
+        document.querySelectorAll("#admin-order-filters .category-pill").forEach((b) => b.classList.toggle("selected", b.dataset.filter === adminState.filter));
+
+        const q = adminState.search.trim().toLowerCase();
+        const filtered = adminState.orders.filter((o) => {
+          const mStat = adminState.filter === "ALL" || (adminState.filter === "ACTIVE" ? ACTIVE_STATUSES.includes(o.status) : o.status === adminState.filter);
+          const mQ = !q || o.orderNumber.toLowerCase().includes(q) || (o.user?.name || "").toLowerCase().includes(q) || (o.items || []).some((i) => i.name.toLowerCase().includes(q));
+          return mStat && mQ;
+        });
+
+        document.getElementById("admin-live-count").textContent = filtered.length;
+        document.getElementById("admin-orders-list").innerHTML = filtered.length === 0
+          ? '<div class="empty-state">No matching orders found.</div>'
+          : filtered.map((o) => `
+              <div class="admin-order">
+                <div class="admin-order-id"><b>${esc(o.orderNumber)}</b><small>${esc(o.user?.name || "Student")} &middot; ${esc(new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }))}</small>${o.pickupSlot ? `<small class="slot-tag">Slot: ${esc(o.pickupSlot)}</small>` : ""}</div>
+                <div class="admin-order-items">${(o.items || []).map((i) => `<span>${esc(i.name)} &times; ${i.quantity}</span>`).join("")}${o.note ? `<em class="admin-order-note">Note: ${esc(o.note)}</em>` : ""}${o.couponCode ? `<small class="slot-tag">Coupon: ${esc(o.couponCode)} (-${formatPrice(o.discountAmount)})</small>` : ""}${o.rating ? `<small class="slot-tag">Rated ${o.rating}&#9733;${o.review ? ` &mdash; "${esc(o.review)}"` : ""}</small>` : ""}</div>
+                <b class="admin-order-total">${formatPrice(o.totalAmount)}</b>
+                <span class="status status-${esc(o.status.toLowerCase())}">${esc(o.status)}</span>
+                <div class="order-actions">${orderActionsHtml(o)}</div>
+              </div>`).join("");
+      }
+
+      function renderFoodList() {
+        document.getElementById("admin-food-count").textContent = `${adminState.foods.length} items in your canteen menu`;
+        document.getElementById("admin-food-list").innerHTML = adminState.foods.map((food) => `
+          <div class="food-admin-row">
+            <img src="${esc(imgUrl(food.image))}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'" alt="${esc(food.name)}" />
+            <div><b>${esc(food.name)}</b><small>${esc(food.category)} &middot; ${formatPrice(food.price)} &middot; ~${food.prepTime || 8} min &middot; ${esc(food.spiceLevel || "Mild")}</small><span class="${food.available ? "available-text" : "unavailable-text"}">${food.available ? "Available" : "Unavailable"}</span></div>
+            <div class="food-admin-actions">
+              <button type="button" class="icon-button" title="Edit" data-action="edit-food" data-id="${esc(food._id)}">&#9998;</button>
+              <button type="button" class="icon-button" title="Toggle availability" data-action="toggle-food" data-id="${esc(food._id)}">${SVG.refresh}</button>
+              <button type="button" class="icon-button danger" title="Delete" data-action="delete-food" data-id="${esc(food._id)}">${SVG.trash}</button>
+            </div>
+          </div>`).join("");
+      }
+
+      function resetFoodForm() {
+        adminState.editingId = null;
+        document.getElementById("food-form-title").textContent = "Add a food item";
+        document.getElementById("food-submit-text").textContent = "Add to menu";
+        document.getElementById("food-cancel-edit").style.display = "none";
+        document.getElementById("food-name").value = "";
+        document.getElementById("food-category").value = "Snacks";
+        document.getElementById("food-price").value = "";
+        document.getElementById("food-prep").value = "8";
+        document.getElementById("food-calories").value = "250";
+        document.getElementById("food-spice").value = "Mild";
+        document.getElementById("food-tags").value = "";
+        document.getElementById("food-desc").value = "";
+        document.getElementById("food-image").value = "";
+        document.getElementById("food-available").checked = true;
+      }
+
+      async function loadDashboard(initial = false) {
+        const headers = { Authorization: `Bearer ${localStorage.getItem("canteen_token") || ""}` };
+        try {
+          const [r1, r2, r3] = await Promise.all([
+            fetch(`${API_BASE}/orders`, { headers }),
+            fetch(`${API_BASE}/foods?all=true`),
+            fetch(`${API_BASE}/orders/stats/summary`, { headers }),
+          ]);
+          if (!r1.ok || !r2.ok || !r3.ok) throw new Error();
+          adminState.orders = await r1.json();
+          adminState.foods = await r2.json();
+          adminState.stats = await r3.json();
+        } catch {
+          showToast("Could not load admin data. Please sign in again if needed.");
+        } finally {
+          adminState.loading = false;
+          const active = document.activeElement;
+          const typing = active && active.closest(".admin-main") && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+          if (!typing || initial) renderPanels();
+        }
+      }
+
+      document.getElementById("nav-orders-tab").onclick = () => switchTab("orders");
+      document.getElementById("nav-menu-tab").onclick = () => switchTab("menu");
+      document.getElementById("admin-refresh-btn").onclick = () => loadDashboard(false);
+      document.getElementById("food-cancel-edit").onclick = resetFoodForm;
+
+      document.getElementById("admin-order-filters").onclick = (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (b) { adminState.filter = b.dataset.filter; renderOrdersPanel(); }
+      };
+      document.getElementById("admin-order-search").oninput = (e) => {
+        adminState.search = e.target.value;
+        document.getElementById("admin-search-clear").style.display = adminState.search ? "grid" : "none";
+        renderOrdersPanel();
+      };
+      document.getElementById("admin-search-clear").onclick = () => {
+        adminState.search = "";
+        document.getElementById("admin-order-search").value = "";
+        document.getElementById("admin-search-clear").style.display = "none";
+        renderOrdersPanel();
+      };
+
+      document.getElementById("admin-orders-list").onclick = async (e) => {
+        const btn = e.target.closest("[data-action='status']");
+        if (!btn) return;
+        try {
+          const r = await fetch(`${API_BASE}/orders/${btn.dataset.id}/status`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("canteen_token") || ""}` },
+            body: JSON.stringify({ status: btn.dataset.status }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.message || "Status update failed");
+          showToast(`Order updated to ${btn.dataset.status}`);
+          loadDashboard(false);
+        } catch (err) { showToast(err.message); }
+      };
+
+      document.getElementById("admin-food-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const headers = { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("canteen_token") || ""}` };
+        const payload = {
+          name: document.getElementById("food-name").value,
+          category: document.getElementById("food-category").value,
+          price: Number(document.getElementById("food-price").value),
+          prepTime: Math.max(1, Number(document.getElementById("food-prep").value) || 8),
+          spiceLevel: document.getElementById("food-spice").value || "Mild",
+          calories: Math.max(0, Number(document.getElementById("food-calories").value) || 0),
+          tags: document.getElementById("food-tags").value.split(",").map((s) => s.trim()).filter(Boolean),
+          description: document.getElementById("food-desc").value,
+          image: document.getElementById("food-image").value,
+          available: document.getElementById("food-available").checked,
+        };
+        try {
+          const url = adminState.editingId ? `${API_BASE}/foods/${adminState.editingId}` : `${API_BASE}/foods`;
+          const r = await fetch(url, { method: adminState.editingId ? "PUT" : "POST", headers, body: JSON.stringify(payload) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.message || "Could not save food item");
+          showToast(adminState.editingId ? "Food item updated" : "Food item added");
+          resetFoodForm();
+          loadDashboard(true);
+        } catch (err) { showToast(err.message); }
+      };
+
+      document.getElementById("admin-food-list").onclick = async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const headers = { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("canteen_token") || ""}` };
+        if (action === "edit-food") {
+          const f = adminState.foods.find((x) => x._id === id);
+          if (!f) return;
+          adminState.editingId = f._id;
+          document.getElementById("food-form-title").textContent = "Edit food item";
+          document.getElementById("food-submit-text").textContent = "Save changes";
+          document.getElementById("food-cancel-edit").style.display = "inline-flex";
+          document.getElementById("food-name").value = f.name;
+          document.getElementById("food-category").value = f.category;
+          document.getElementById("food-price").value = f.price;
+          document.getElementById("food-prep").value = String(f.prepTime || 8);
+          document.getElementById("food-calories").value = String(f.calories || 250);
+          document.getElementById("food-spice").value = f.spiceLevel || "Mild";
+          document.getElementById("food-tags").value = (f.tags || []).join(", ");
+          document.getElementById("food-desc").value = f.description || "";
+          document.getElementById("food-image").value = f.image || "";
+          document.getElementById("food-available").checked = Boolean(f.available);
+          switchTab("menu");
+        } else if (action === "toggle-food") {
+          const f = adminState.foods.find((x) => x._id === id);
+          if (!f) return;
+          try {
+            const r = await fetch(`${API_BASE}/foods/${f._id}`, { method: "PUT", headers, body: JSON.stringify({ ...f, available: !f.available }) });
+            if (!r.ok) throw new Error();
+            loadDashboard(true);
+          } catch { showToast("Could not update availability"); }
+        } else if (action === "delete-food") {
+          if (!confirm("Delete this food item?")) return;
+          try {
+            const r = await fetch(`${API_BASE}/foods/${id}`, { method: "DELETE", headers });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(d.message || "Delete failed");
+            showToast("Food item deleted"); loadDashboard(true);
+          } catch (err) { showToast(err.message); }
+        }
+      };
+
+      loadDashboard(true);
+      setInterval(() => loadDashboard(false), 10000);
+    </script>
+  </body>
+</html>
